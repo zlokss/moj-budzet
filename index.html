@@ -226,7 +226,7 @@ const EN={
 'Kad trošiš iz fonda, na ekranu Danas odaberi fond i "Trošim iz fonda".':'When you spend from a fund, pick the fund on the Today screen and "Spending from fund".',
 'Kako se zoveš?':"What's your name?",'Kasnije':'Later','Kategorija':'Category','Kategorije':'Categories','Koliko ti dolazi mjesečno?':'How much comes in each month?',
 'Kopija je u polju ispod, kopiraj je.':'The backup is in the box below, copy it.','Kopija kao tekst':'Backup as text','Kopija podataka':'Data backup','Kopija spremljena':'Backup saved','Kopija:':'Backup:',
-'Kopiraj tekst':'Copy text','Kopirano. Zalijepi u bilješke.':'Copied. Paste it into your notes.','Kreni':'Start','Krivi unos?':'Wrong entry?','Kuverte':'Envelopes',
+'Kopiraj tekst':'Copy text','Kopirano. Zalijepi u bilješke.':'Copied. Paste it into your notes.','Kreni':'Start','Krivi unos?':'Wrong entry?','Pregled':'Overview',
 'Link za uvoz nije ispravan.':'The import link is not valid.','Manje':'Less','Mjesec po mjesec':'Month by month','Na početni zaslon:':'On your home screen:','Na što trošiš?':'What do you spend on?',
 'Narančasto znači pazi':'Orange means careful','Natrag':'Back','Naziv':'Name',
 'Ne broji se kao trošak ovog mjeseca jer je novac već odvojen. U fondu ima {x}.':"It doesn't count as this month's spending because the money was already set aside. The fund holds {x}.",
@@ -341,7 +341,7 @@ function initWiz(){PRESET.forEach((p,i)=>{W.pick[i]=!!p[5];W.amt[i]=p[3]})}
 
 /* ---------- aplikacija ---------- */
 const TI={danas:P.wallet,kuverte:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/>',grafovi:'<path d="M12 3a9 9 0 109 9h-9z"/><path d="M15 3.5A9 9 0 0120.5 9H15z"/>',stednja:P.pig,postavke:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 000 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 002 1.2L10 21h4l.5-2.6a7 7 0 002-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>'};
-const TN={danas:'Danas',kuverte:'Kuverte',grafovi:'Grafovi',stednja:'Štednja',postavke:'Postavke'};
+const TN={danas:'Danas',kuverte:'Pregled',grafovi:'Grafovi',stednja:'Štednja',postavke:'Postavke'};
 function render(){document.documentElement.lang=LANG;$('#tabs').innerHTML=Object.keys(TN).map(k=>`<button class="tab ${k===tab?'on':''}" data-tab="${k}" aria-current="${k===tab?'page':'false'}"><svg viewBox="0 0 24 24">${TI[k]}</svg>${t(TN[k])}</button>`).join('');
 const dm=$('#demo');dm.textContent=t('Ovo je primjer. Za svoj budžet: Postavke → Počni ispočetka.');dm.classList.toggle('hide',!S.demo);
 const ns=$('#nostore');ns.textContent=t('Ovaj preglednik ne sprema podatke. Otvori link u Safariju ili Chromeu (ne unutar WhatsAppa, Messengera ili Instagrama) i ne u privatnom načinu.');ns.classList.toggle('hide',canStore&&!inApp);
